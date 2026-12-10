@@ -62,8 +62,8 @@ final class ProductSafetyResolverTest extends TestCase
     public function testANonEuManufacturerUsesItsDefaultResponsiblePerson(): void
     {
         $manufacturer = $this->manufacturer('CN');
-        $this->productSafety = new ProductSafety();
-        $this->productSafety->setManufacturer($manufacturer);
+        $this->productSafety = $productSafety = new ProductSafety();
+        $productSafety->setManufacturer($manufacturer);
 
         $view = $this->resolve();
         self::assertNotNull($view);
@@ -73,7 +73,7 @@ final class ProductSafetyResolverTest extends TestCase
         $manufacturer->setDefaultResponsiblePerson($this->responsiblePerson('default'));
         self::assertSame('default', $this->resolve()?->responsiblePerson?->getCode());
 
-        $this->productSafety->setResponsiblePerson($this->responsiblePerson('override'));
+        $productSafety->setResponsiblePerson($this->responsiblePerson('override'));
         $view = $this->resolve();
         self::assertSame('override', $view->responsiblePerson?->getCode());
         self::assertFalse($view->isResponsiblePersonMissing());
